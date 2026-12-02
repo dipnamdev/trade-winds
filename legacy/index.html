@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Map-Based Trade Route Challenge</title>
+<meta name="description" content="Rebuild the trade networks of the ancient world by matching goods to the places archaeologists found them.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <header class="masthead">
+    <div>
+      <span class="kicker">Interactive Gallery</span>
+      <h1>Map-Based <span>Trade Route</span> Challenge</h1>
+    </div>
+    <div class="masthead-actions" id="play-actions" hidden></div>
+  </header>
+
+  <!-- ============================ INTRO ============================ -->
+  <section class="screen active" id="screen-intro">
+    <p class="intro-lede">
+      Long before written contracts or national borders, goods crossed oceans, deserts and
+      mountain ranges. Choose a network below, then move each consignment from the place it was
+      made to the place archaeologists actually dug it up.
+    </p>
+
+    <div class="map-wrap" style="margin-bottom:26px">
+      <svg id="intro-map" role="img" aria-label="World map showing the ancient trade routes featured in this game"></svg>
+      <div class="map-caption">
+        <b>25 documented trade legs</b> across five networks — every site placed at its true latitude and longitude.
+      </div>
+    </div>
+
+    <div class="route-grid" id="route-grid"></div>
+
+    <p class="footnote">
+      Sites, materials and dates are drawn from published archaeology. Where a network spans many
+      centuries — as in the Americas — each leg carries its own date, because these exchanges were
+      not contemporary with one another.
+    </p>
+  </section>
+
+  <!-- ============================ PLAY ============================= -->
+  <section class="screen" id="screen-play">
+
+    <div class="hud">
+      <div>
+        <div class="route-name" id="hud-route">—</div>
+        <div class="route-era" id="hud-era">—</div>
+      </div>
+      <div class="spacer"></div>
+
+      <div class="stat"><div class="val" id="hud-progress">0/5</div><div class="lbl">Delivered</div></div>
+      <div class="stat"><div class="val" id="hud-streak">—</div><div class="lbl">Streak</div></div>
+      <div class="stat score"><div class="val" id="hud-score">0</div><div class="lbl">Score</div></div>
+      <div class="stat timer" id="timer-stat"><div class="val" id="hud-time">0:00</div><div class="lbl">Season</div></div>
+
+      <button class="btn" id="hint-btn" type="button">Hint (3)</button>
+      <button class="btn btn-ghost" id="quit-btn" type="button">Leave route</button>
+
+      <div class="timebar" id="timebar"><i></i></div>
+    </div>
+
+    <div class="play-grid">
+      <div class="map-wrap">
+        <svg id="map" role="application" aria-label="Interactive trade map. Select a consignment, then choose its destination."></svg>
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+        <div class="map-caption" id="map-caption"></div>
+      </div>
+
+      <div>
+        <div class="tray">
+          <h2>Cargo Manifest</h2>
+          <div class="hint-line">
+            <span id="tray-count">5</span> consignments · <span id="tray-task">Drag onto the map.</span>
+            Tap to pick up, then tap a site.
+          </div>
+          <div class="cards" id="cards"></div>
+        </div>
+
+        <div class="tray ledger">
+          <h2>Delivered</h2>
+          <ol id="ledger-list"><li class="empty">No consignments delivered yet.</li></ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================== RESULTS =========================== -->
+  <section class="screen" id="screen-results">
+    <div class="modal" style="margin:0 auto">
+      <div class="results-head">
+        <div class="grade" id="res-grade">—</div>
+        <div class="sub" id="res-sub">—</div>
+      </div>
+
+      <div class="score-grid">
+        <div class="score-cell"><div class="v" id="res-score">0</div><div class="k">Score</div></div>
+        <div class="score-cell"><div class="v" id="res-acc">0%</div><div class="k">Accuracy</div></div>
+        <div class="score-cell"><div class="v" id="res-quiz">0/0</div><div class="k">Quiz</div></div>
+        <div class="score-cell"><div class="v" id="res-streak">×0</div><div class="k">Best streak</div></div>
+      </div>
+
+      <div class="name-row">
+        <label class="sr-only" for="name-input">Your initials for the leaderboard</label>
+        <input id="name-input" maxlength="12" placeholder="Your initials" autocomplete="off">
+        <button class="btn btn-primary" id="submit-score" type="button">Record score</button>
+      </div>
+
+      <div class="board">
+        <h3>Route leaderboard</h3>
+        <ol id="board-list"></ol>
+      </div>
+
+      <div class="result-actions">
+        <button class="btn btn-primary" id="replay-btn" type="button">Sail this route again</button>
+        <button class="btn" id="menu-btn" type="button">Choose another network</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ============================ QUIZ MODAL ========================= -->
+<div class="overlay" id="quiz-overlay" role="dialog" aria-modal="true" aria-labelledby="quiz-title">
+  <div class="modal">
+    <div class="eyebrow" id="quiz-eyebrow"></div>
+    <h2 id="quiz-title"></h2>
+    <p class="fact" id="quiz-fact"></p>
+    <div class="q" id="quiz-q"></div>
+    <div class="opts" id="quiz-opts"></div>
+    <div class="modal-foot">
+      <span class="note" id="quiz-note"></span>
+      <button class="btn btn-primary" id="quiz-next" type="button" hidden>Continue</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/worldmap.js"></script>
+<script src="js/routes.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
