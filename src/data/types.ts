@@ -2,7 +2,10 @@ export type LonLat = [number, number];
 
 export interface Site {
   id: string;
+  /** Archaeological / historical name, used in the stories. */
   name: string;
+  /** Where it is today — shown as the main label on the map. */
+  modern: string;
   /** One short line under the name, e.g. "Taiwan · jade quarry". */
   sub: string;
   at: LonLat;
@@ -13,6 +16,8 @@ export interface Site {
   bubbleOffset?: [number, number];
   /** Where the name plaque sits: below (default) or above. */
   label?: 'below' | 'above';
+  /** Extra nudge for the name plaque, in map px, to avoid neighbours. */
+  labelShift?: [number, number];
 }
 
 /** A real photograph of a real object, shown on the fact card. */

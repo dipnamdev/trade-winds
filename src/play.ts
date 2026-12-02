@@ -95,7 +95,7 @@ export class Play {
     this.fillRequests();
     this.renderRequests();
     const first = this.active[0];
-    this.guide.say(`${this.site[this.trade[first].to].name} is asking for something! Read their request, then drag the right cargo across the sea to them.`, 'point');
+    this.guide.say(`${this.place(this.trade[first].to)} is asking for something! Read their request, then drag the right cargo across the sea to them.`, 'point');
     this.tick = window.setInterval(() => this.onTick(250), 250);
   }
 
@@ -269,12 +269,25 @@ export class Play {
     sv('circle', { r: 70, class: 'site-hit' }, g);
     const inner = sv('g', { class: 'site-art' }, g);
     svgArt(inner, s.art, 0, -6, SITE_W, s.name);
-    const ly = s.label === 'above' ? -SITE_W / 2 - 24 : SITE_W / 2 - 4;
-    const w = Math.max(90, s.name.length * 11.5 + 30);
-    const pl = sv('g', { class: 'plaque', transform: `translate(0 ${ly})` }, g);
-    sv('rect', { x: -w / 2, y: -17, width: w, height: 34, rx: 17 }, pl);
-    const t = sv('text', { y: 7, 'text-anchor': 'middle' }, pl);
-    t.textContent = s.name;
+    // Plaque: today's place name, with the archaeological site name beneath.
+    const [dx, dy] = s.labelShift ?? [0, 0];
+    const ly = (s.label === 'above' ? -SITE_W / 2 - 30 : SITE_W / 2 + 4) + dy;
+    const pl = sv('g', { class: 'plaque', transform: `translate(${dx} ${ly})` }, g);
+    const rect = sv('rect', { x: -80, y: -23, width: 160, height: 46, rx: 16 }, pl);
+    const t1 = sv('text', { y: -2, 'text-anchor': 'middle', class: 'plaque-modern' }, pl);
+    t1.textContent = s.modern;
+    const t2 = sv('text', { y: 15, 'text-anchor': 'middle', class: 'plaque-ancient' }, pl);
+    t2.textContent = s.modern.startsWith(s.name) ? 'ancient port' : `ancient ${s.name}`;
+    // Size the plaque to its text once fonts have laid out.
+    requestAnimationFrame(() =>
+      void document.fonts.ready.then(() => {
+        const w = Math.max(t1.getComputedTextLength(), t2.getComputedTextLength()) + 28;
+        if (w > 28) {
+          rect.setAttribute('x', String(-w / 2));
+          rect.setAttribute('width', String(w));
+        }
+      }),
+    );
     g.addEventListener('click', () => this.onSiteTap(s.id));
   }
 
@@ -317,7 +330,7 @@ export class Play {
         'button',
         { class: `req${id === this.focus ? ' focus' : ''}`, onclick: () => this.setFocus(id) },
         el('div', { class: 'req-sil' }, art(g.art, '?', 'sil')),
-        el('div', { class: 'req-body' }, el('b', {}, `${s.name} asks:`), el('p', {}, `“${t.clue}”`)),
+        el('div', { class: 'req-body' }, el('b', {}, `${s.modern} asks:`), el('span', { class: 'req-ancient' }, `ancient ${s.name}`), el('p', {}, `“${t.clue}”`)),
       );
       this.reqList.append(card);
 
@@ -347,7 +360,7 @@ export class Play {
     this.renderRequests();
     const t = this.trade[id];
     this.pulseSite(t.to);
-    this.guide.say(`${this.site[t.to].name}: “${t.clue}”`, 'talk');
+    this.guide.say(`${this.place(t.to)}: “${t.clue}”`, 'talk');
   }
 
   /* ================================================================ */
@@ -503,7 +516,12 @@ export class Play {
     }
     const req = this.active.find((a) => this.trade[a].to === siteId);
     if (req) this.setFocus(req);
-    else this.guide.say(`${this.site[siteId].name} — ${this.site[siteId].sub}.`, 'talk');
+    else this.guide.say(`${this.site[siteId].modern} — ancient ${this.site[siteId].name}: ${this.site[siteId].sub}.`, 'talk');
+  }
+
+  /** Today's place name without the country, for guide speech. */
+  private place(id: string) {
+    return this.site[id].modern.split(',')[0];
   }
 
   private siteEl(id: string) {
@@ -527,7 +545,7 @@ export class Play {
     const [sx, sy] = this.stagePos(this.sitePx[siteId]);
     if (!reqId) {
       sfx.drop();
-      this.guide.say(`${this.site[siteId].name} isn’t asking for anything right now. Look for a speech bubble on the map.`, 'think');
+      this.guide.say(`${this.place(siteId)} isn’t asking for anything right now. Look for a speech bubble on the map.`, 'think');
       return;
     }
     const t = this.trade[reqId];
@@ -605,7 +623,7 @@ export class Play {
       this.inStock.add(u);
       this.renderToken(u, true);
       sfx.pick();
-      this.guide.say(`New cargo! ${this.site[this.good[u].from].name} now has ${this.good[u].name} to trade.`, 'surprised');
+      this.guide.say(`New cargo! ${this.place(this.good[u].from)} now has ${this.good[u].name} to trade.`, 'surprised');
     }
 
     this.fillRequests();
@@ -616,7 +634,7 @@ export class Play {
     if (this.mode === 'expedition' && this.supplies === 0) return this.end(false);
     if (!unlocked.length) {
       const n = this.trade[this.focus!];
-      if (n) this.guide.say(`Next: ${this.site[n.to].name} asks — “${n.clue}”`, 'talk');
+      if (n) this.guide.say(`Next: ${this.place(n.to)} asks — “${n.clue}”`, 'talk');
     }
   }
 
@@ -746,7 +764,7 @@ export class Play {
     if (lvl === 1) {
       this.guide.say(`Hmm… ${t.nudge}`, 'think');
     } else {
-      this.guide.say(`Try the ${g.name} from ${this.site[g.from].name}. Drag it to ${this.site[t.to].name}.`, 'point');
+      this.guide.say(`Try the ${g.name} from ${this.place(g.from)}. Drag it to ${this.place(t.to)}.`, 'point');
       const tok = this.layers.tokens.querySelector(`[data-good="${g.id}"]`);
       tok?.classList.add('hinted');
       setTimeout(() => tok?.classList.remove('hinted'), 4000);
@@ -798,8 +816,8 @@ export class Play {
         'div',
         { class: 'card fact' },
         t.photo
-          ? el('div', { class: 'fact-art has-photo' }, photoFigure(t.photo, { art: g.art, name: g.name }), el('div', { class: 'fact-route' }, `${from.name} → ${to.name}`))
-          : el('div', { class: 'fact-art' }, art(g.art, g.name, 'fact-img'), el('div', { class: 'fact-route' }, `${from.name} → ${to.name}`)),
+          ? el('div', { class: 'fact-art has-photo' }, photoFigure(t.photo, { art: g.art, name: g.name }), el('div', { class: 'fact-route' }, `${from.modern} → ${to.modern}`))
+          : el('div', { class: 'fact-art' }, art(g.art, g.name, 'fact-img'), el('div', { class: 'fact-route' }, `${from.modern} → ${to.modern}`)),
         el(
           'div',
           { class: 'fact-body' },

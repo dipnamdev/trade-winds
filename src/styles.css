@@ -278,7 +278,8 @@ h1, h2, h3 { font-family: var(--display); margin: 0; font-weight: 700; }
 .site.celebrate .site-art { animation: hop 0.9s; }
 .site.shake .site-art { animation: shake 0.45s; }
 .plaque rect { fill: var(--parch); stroke: var(--parch-3); stroke-width: 2; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.3)); }
-.plaque text { font-family: var(--display); font-weight: 700; font-size: 19px; fill: var(--ink); }
+.plaque-modern { font-family: var(--display); font-weight: 700; font-size: 18px; fill: var(--ink); }
+.plaque-ancient { font-family: var(--body); font-style: italic; font-weight: 700; font-size: 13px; fill: var(--terra); }
 .site.traded .plaque rect { fill: #fff1c9; stroke: var(--gold); }
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes pop { 40% { transform: scale(1.12); } }
@@ -386,6 +387,7 @@ h1, h2, h3 { font-family: var(--display); margin: 0; font-weight: 700; }
 .req-sil .sil { width: 64px; height: 64px; object-fit: contain; filter: brightness(0) sepia(1) saturate(2) hue-rotate(-10deg) brightness(0.45); opacity: 0.75; }
 .req-sil .placeholder { width: 64px; height: 64px; font-size: 30px; }
 .req-body b { font-family: var(--display); font-size: 21px; }
+.req-ancient { display: block; font-size: 14px; font-style: italic; font-weight: 700; color: var(--terra); }
 .req-body p { margin: 4px 0 0; font-size: 17px; line-height: 1.38; color: var(--ink-soft); font-weight: 700; }
 .req-empty { font-size: 20px; color: var(--ink-soft); }
 

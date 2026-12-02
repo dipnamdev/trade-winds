@@ -28,15 +28,15 @@ export const JADE: Chapter = {
   bounds: { lon: [68, 125], lat: [-11, 26] },
 
   sites: [
-    { id: 'fengtian', name: 'Fengtian', sub: 'Taiwan · jade quarry', at: [121.4, 23.6], art: 'art/site_fengtian.png', tokenOffset: [0, 120] },
-    { id: 'sahuynh', name: 'Sa Huỳnh', sub: 'Central Vietnam · coastal villages', at: [109.0, 14.68], art: 'art/site_sahuynh.png', tokenOffset: [100, 62] },
-    { id: 'tabon', name: 'Tabon Caves', sub: 'Palawan · burial caves', at: [117.98, 9.27], art: 'art/site_tabon.png', tokenOffset: [90, 0] },
-    { id: 'dongson', name: 'Đông Sơn', sub: 'Red River delta · bronze-casters', at: [105.76, 19.8], art: 'art/site_dongson.png', tokenOffset: [-98, 0], label: 'above' },
-    { id: 'sangeang', name: 'Sangeang Island', sub: 'Eastern Indonesia', at: [119.06, -8.2], art: 'art/site_sangeang.png', tokenOffset: [92, 0] },
-    { id: 'khambhat', name: 'Khambhat', sub: 'Gujarat, India · bead-makers’ port', at: [72.6, 22.3], art: 'art/site_khambhat.png', tokenOffset: [0, 120] },
-    { id: 'ksk', name: 'Khao Sam Kaeo', sub: 'Thai peninsula · early port', at: [99.16, 10.53], art: 'art/site_khaosamkaeo.png', tokenOffset: [-98, 14], bubbleOffset: [-62, -84] },
-    { id: 'panyu', name: 'Panyu', sub: 'Han China · today’s Guangzhou', at: [113.26, 23.13], art: 'art/site_panyu.png', tokenOffset: [62, 100], label: 'above' },
-    { id: 'oceo', name: 'Óc Eo', sub: 'Mekong delta · port of Funan', at: [105.15, 10.25], art: 'art/site_oceo.png', tokenOffset: [0, 120], bubbleOffset: [92, 80] },
+    { id: 'fengtian', name: 'Fengtian', modern: 'Hualien, Taiwan', sub: 'Taiwan · jade quarry', at: [121.4, 23.6], art: 'art/site_fengtian.png', tokenOffset: [0, 120] },
+    { id: 'sahuynh', name: 'Sa Huỳnh', modern: 'Quảng Ngãi, Vietnam', sub: 'Central Vietnam · coastal villages', at: [109.0, 14.68], art: 'art/site_sahuynh.png', tokenOffset: [100, 62] },
+    { id: 'tabon', name: 'Tabon Caves', modern: 'Palawan, Philippines', sub: 'Palawan · burial caves', at: [117.98, 9.27], art: 'art/site_tabon.png', tokenOffset: [90, 0] },
+    { id: 'dongson', name: 'Đông Sơn', modern: 'Thanh Hóa, Vietnam', sub: 'Red River delta · bronze-casters', at: [105.76, 19.8], art: 'art/site_dongson.png', tokenOffset: [-98, 0], label: 'above' },
+    { id: 'sangeang', name: 'Sangeang Island', modern: 'Bima, Indonesia', sub: 'Eastern Indonesia', at: [119.06, -8.2], art: 'art/site_sangeang.png', tokenOffset: [92, 0] },
+    { id: 'khambhat', name: 'Khambhat', modern: 'Khambhat, India', sub: 'Gujarat, India · bead-makers’ port', at: [72.6, 22.3], art: 'art/site_khambhat.png', tokenOffset: [0, 120] },
+    { id: 'ksk', name: 'Khao Sam Kaeo', modern: 'Chumphon, Thailand', sub: 'Thai peninsula · early port', at: [99.16, 10.53], art: 'art/site_khaosamkaeo.png', tokenOffset: [-98, 14], bubbleOffset: [-62, -84], labelShift: [-34, 0] },
+    { id: 'panyu', name: 'Panyu', modern: 'Guangzhou, China', sub: 'Han China · today’s Guangzhou', at: [113.26, 23.13], art: 'art/site_panyu.png', tokenOffset: [62, 100], label: 'above' },
+    { id: 'oceo', name: 'Óc Eo', modern: 'An Giang, Vietnam', sub: 'Mekong delta · port of Funan', at: [105.15, 10.25], art: 'art/site_oceo.png', tokenOffset: [0, 120], bubbleOffset: [100, 70], labelShift: [44, 0] },
   ],
 
   goods: [
